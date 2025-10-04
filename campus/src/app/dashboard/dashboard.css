@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.dashboard-container {
+  height: 100vh;
+  width: 100%;
+  background: url('../../assets/backg.jpg') no-repeat center center/cover;
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+}
+.main h1 {
+  color: #fff;
+}
+.start button {
+  background-color: #ffcc00;
+  color: black;
+  padding: 10px 20px;
+  margin: 10px;
+  border-radius: 8px;
+  border: none;
+}
+.start button:hover {
+  cursor: pointer;
+  background-color: #e6b800;
+}

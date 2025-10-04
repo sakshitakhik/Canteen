@@ -1,0 +1,31 @@
+<app-header></app-header>
+
+<div class="menu-container container-fluid d-flex flex-column">
+
+  <!-- Header -->
+  <header class="menu-header d-flex flex-wrap justify-content-between align-items-center ">
+   <h1 class="m-0" >Canteen Menu</h1>
+
+    <div class="search-box d-flex align-items-center mt-2 mt-md-0">
+      <input type="text" class="form-control"
+             placeholder="Search food item..." 
+             [(ngModel)]="searchText"/>
+      <button class="btn ms-2">🔍</button>
+    </div>
+  </header>
+
+  <!-- Items Grid -->
+  <div class="menu-items row g-4 px-3 py-4">
+    @for (item of filteredItems; track item.id) {
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <div class="food-card flex-fill">
+          <img [src]="item.img" alt="{{ item.name }}" />
+          <h3>{{ item.name }}</h3>
+          <p>₹ {{ item.price }}</p>
+          <button (click)="addToCart(item)">Add to Cart</button>
+        </div>
+      </div>
+    }
+  </div>
+
+</div>

@@ -1,0 +1,32 @@
+<app-header></app-header>
+<div class="orders-container container-fluid">
+  <!-- Header -->
+  <header class="orders-header row">
+    <div class="col-12 text-center">
+      <h1>📦 My Orders</h1>
+    </div>
+  </header>
+
+  <!-- Orders List -->
+  <div class="orders-list row justify-content-center mt-4 g-3">
+    @for (order of orders; track order.id) {
+    <div class="col-12 col-md-8 col-lg-6 d-flex justify-content-center">
+      <div class="order-card w-100">
+        <h3>Order #{{ order.id }}</h3>
+        <p><b>Items:</b> {{ order.items.join(', ') }}</p>
+        <p><b>Total:</b> ₹ {{ order.total }}</p>
+        <p><b>Date:</b> {{ order.date | date:'short' }}</p>
+        <p><b>Status:</b>
+          <span [ngClass]="order.status.toLowerCase()">{{ order.status }}</span>
+        </p>
+      </div>
+    </div>
+    }
+
+    @empty {
+    <div class="no-orders col-12 text-center">
+      <h2>No orders available.</h2>
+    </div>
+    }
+  </div>
+</div>

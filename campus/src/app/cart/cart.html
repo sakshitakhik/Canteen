@@ -1,0 +1,33 @@
+<app-header></app-header>
+
+<div class="cart-container container-fluid d-flex flex-column">
+
+  <header class="cart-header text-center ">
+    🛒 My Cart
+  </header>
+
+  <div class="cart-items row justify-content-center py-4 g-3">
+    @for (item of cartItems; track item.name; let i = $index) {
+    <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center">
+      <div class="cart-card w-100">
+        <h3>{{ item.name }}</h3>
+        <p>Price: ₹ {{ item.price }}</p>
+        <p>Quantity: {{ item.quantity }}</p>
+        <p><b>Subtotal:</b> ₹ {{ item.price * item.quantity }}</p>
+        <button class="remove-btn btn btn-danger" (click)="removeItem(i)">Remove</button>
+      </div>
+    </div>
+    }
+  </div>
+
+  @if (cartItems.length > 0) {
+  <div class="cart-summary text-center py-4">
+    <h2>Total: ₹ {{ getTotal() }}</h2>
+    <button class="checkout-btn btn btn-success px-4 py-2" (click)="placeOrder()">Place Order</button>
+  </div>
+  } @else {
+  <div class="empty-cart text-center py-5">
+    <h2>Your cart is empty!</h2>
+  </div>
+  }
+</div>
